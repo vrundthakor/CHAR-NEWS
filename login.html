@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <h1 >Registration Page</h1>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            
+        }   
+        </style>
+        <form id="loginForm">
+            <div>
+                <label for="username">Username:</label>
+                <br>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <br>
+            <div>
+                <label for="email">Email:</label>
+                <br>
+                <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+                
+            </div>
+            <br>
+            <div>
+                <label for="password">Password:</label>
+                <br>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <br>
+            <div>
+                <label for="recheckpassword">Confirm Password:</label>
+                <br>
+                <input type="password" id="recheckpassword" name="recheckpassword" required>
+            </div>
+            <br>
+            
+            <div>
+                <label for="mobile">Mobile Number:</label>
+                <br>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required placeholder="+91- 1234567890">
+            </div>
+            <br>
+            <div>
+                <input type="checkbox" id="termscondition" name="termscondition" required>
+                <label for="termscondition">I agree to the terms and conditions</label>
+                <a href="terms.html" target="_blank">Terms and Conditions</a>
+            </div>
+            <br>
+            <div>
+                <button type="submit">Login</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+        <script>
+            if(document.getElementById("username")) {
+                document.getElementById("username").addEventListener("input", function() {
+                    const username = this.value;
+                    if (username.toLowerCase() !== username) {
+                        this.setCustomValidity("Username must be in lowercase.");
+                    } else {
+                        this.setCustomValidity("");
+                    }
+                });
+            }
+            if (document.getElementById("recheckpassword")) {
+                document.getElementById("recheckpassword").addEventListener("input", function() {
+                    const password = document.getElementById("password").value;
+                    const recheckPassword = this.value;
+                    if (password !== recheckPassword) {
+                        this.setCustomValidity("Passwords do not match.");
+                    } else {
+                        this.setCustomValidity("");
+                    }
+                });
+            }
+            if(document.getElementById("email")) {
+                document.getElementById("email").addEventListener("input", function() {
+                    const email = this.value;
+                    if (!email.includes("@")) {
+                        this.setCustomValidity("Please enter a valid email address.");
+                    } else if( email.toLowerCase() !== email) {
+                        this.setCustomValidity("Email must be in lowercase.");
+                    } else {
+                        this.setCustomValidity("");
+                    }
+                });
+            }
+            document.getElementById("loginForm").addEventListener("submit", function(event) {
+                event.preventDefault();
+                alert("Form submitted successfully!");
+            });
+            </script>
+
+</head>
+<body>
+    <script>
+        document.getElementById("demo").innerHTML = "Hello, World!";
+    </script>   
+</body>
+</html>
