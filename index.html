@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <title>Char News - Home</title>
-   /* Reset body defaults and apply background and font */
 <style>
 body {
     background-color: azure;
@@ -14,7 +13,7 @@ body {
     color: #333;
 }
 
-/* Header styling */
+
 header {
     background-color: aliceblue;
     padding: 30px 20px;
@@ -184,9 +183,44 @@ footer {
         <a href="page8.html">Business</a> |
         <a href="page9.html">Contact</a> |
         <a href="page10.html">About</a> |
-        <a href="login1.html">Login</a>
+        <a href="login1.html">Login</a> |
+        <a href="FAQ.html">FAQ</a> 
     </nav>
-
+<script>
+   const data = {
+        "events": [
+          { "id": 1, "name": "Science Fair", "date": "2025-08-10", "location": "Auditorium" },
+          { "id": 2, "name": "Sports Day", "date": "2025-08-20", "location": "Playground" },
+          { "id": 3, "name": "Cultural Fest", "date": "2025-09-05", "location": "Main Hall" }
+        ],
+        "students": [
+          { "id": "24DCS137", "name": "Vrund", "class": "COllege -3rd year", "age": 18},
+          { "id": "24DCS130", "name": "North Dhruv", "class": "COllege 3rd year", "age": 11 },
+          { "id": "24DCS128", "name": "South Dhruv", "class": "COllege -3rd year", "age": 19 }
+        ]
+      };
+      const eventContainer = document.getElementById("events");
+      data.events.forEach(event => {
+        eventContainer.innerHTML += `
+          <div class="card">
+            <strong>${event.name}</strong><br>
+            Date: ${event.date} <br>
+            Location: ${event.location}
+          </div>
+        `;
+      });
+       const studentContainer = document.getElementById("students");
+      data.students.forEach(student => {
+        studentContainer.innerHTML += `
+          <div class="card">
+            <strong>${student.name}</strong><br>
+            ID: ${student.id} <br>
+            Class: ${student.class} <br>
+            Age: ${student.age}
+          </div>
+        `;
+      });
+</script>
     <main>
         <h2>Welcome to Char News</h2>
         <p>This is the home page. Stay updated with top news headlines from around the world.</p>
